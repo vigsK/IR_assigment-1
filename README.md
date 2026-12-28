@@ -75,4 +75,21 @@ The system can visualize the **most important terms** in the corpus using **TF-I
 1. Upload your corpus files or a zipped corpus.  
 2. Preprocess the documents and build TF-IDF vectors.  
 3. Enter a search query in the console.  
-4. Retrieve and view **ranked documents** with highlighted query matches.  
+4. Retrieve and view **ranked documents** with highlighted query matches.
+
+---
+
+## Running the local version
+The modular version (`main.py`, `index.py`, `retrieval.py`, `soundex.py`, `utils.py`) uses only the Python standard library.
+
+1. Create a `data/` folder next to `main.py` and put your `.txt` documents in it.
+2. Change `query` in `main.py` if you want a different search.
+3. Run:
+
+```bash
+python main.py
+```
+
+It prints up to 10 documents ranked by lnc.ltc cosine similarity. Query words missing from the corpus fall back to a Soundex match.
+
+`ir_main_collab.py` is the full Google Colab version, with stemming, synonym expansion, snippets and plots.
