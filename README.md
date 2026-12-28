@@ -1,18 +1,26 @@
-# Information Retrieval (IR) System
+<h1 align="center">
+  <img src=".github/banner.svg" alt="Information Retrieval System: TF-IDF ranking with Soundex phonetic matching" width="100%">
+</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/NLTK-0F766E?style=for-the-badge" alt="NLTK">
+  <img src="https://img.shields.io/badge/Colab-B45309?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Colab">
+</p>
 
 **Name:** Kondra Vignesh  
 **Roll Number:** 2310110151 
 
 ---
 
-## Introduction
+## 💡 Introduction
 This project implements a basic **Information Retrieval (IR) system** using Python. The system allows users to upload a corpus of text documents, preprocess them, and perform search queries with ranked results. It includes classical IR techniques such as **TF-IDF weighting**, **cosine similarity**, and **inverted index construction**, along with additional features like **phonetic name matching (Soundex)** and **synonym-based query expansion**.  
 
 The goal of this system is to retrieve the most relevant documents for a given search query and to highlight important matches within those documents.  
 
 ---
 
-## Features
+## 🧩 Features
 - Upload and extract text documents in `.txt` or zipped format  
 - Preprocess documents (lowercase, punctuation removal, stopwords removal, stemming)  
 - Build **TF-IDF vectors** for documents  
@@ -25,7 +33,7 @@ The goal of this system is to retrieve the most relevant documents for a given s
 
 ---
 
-## Function Descriptions
+## 🧩 Function Descriptions
 
 ### Text Preprocessing
 - **preprocess_text(text)**: Cleans text by removing punctuation and stopwords, converts to lowercase, and applies stemming.  
@@ -56,7 +64,7 @@ The goal of this system is to retrieve the most relevant documents for a given s
 
 ---
 
-## How Soundex Improves Search
+## 🧠 How Soundex Improves Search
 Soundex is a **phonetic algorithm** that converts words into codes based on how they sound rather than how they are spelled. This helps the IR system retrieve documents even if **names are misspelled**.  
 
 For example:  
@@ -66,12 +74,12 @@ This improves search **recall** for proper names in documents and ensures that r
 
 ---
 
-## Visualization
+## 📈 Visualization
 The system can visualize the **most important terms** in the corpus using **TF-IDF scores**. This helps understand which terms are most significant across documents and can be displayed in a bar chart.  
 
 ---
 
-## Usage
+## 💻 Usage
 1. Upload your corpus files or a zipped corpus.  
 2. Preprocess the documents and build TF-IDF vectors.  
 3. Enter a search query in the console.  
@@ -79,7 +87,20 @@ The system can visualize the **most important terms** in the corpus using **TF-I
 
 ---
 
-## Running the local version
+## 💻 Running the local version
+
+```mermaid
+flowchart LR
+    Q["Query"]:::a --> T["Tokenize"]:::b --> K{"Word in<br/>corpus?"}:::b
+    K -- yes --> C["Cosine similarity<br/>lnc.ltc"]:::d
+    K -- no --> S["Soundex match"]:::e --> C
+    C --> R["Top 10 documents"]:::c
+    classDef a fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef b fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef c fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef d fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef e fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+```
 The modular version (`main.py`, `index.py`, `retrieval.py`, `soundex.py`, `utils.py`) uses only the Python standard library.
 
 1. Create a `data/` folder next to `main.py` and put your `.txt` documents in it.
