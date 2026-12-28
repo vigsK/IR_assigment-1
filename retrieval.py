@@ -1,6 +1,6 @@
 import math
-from .soundex import soundex
-from .utils import tokenize
+from soundex import soundex
+from utils import tokenize
 
 def search(query, index, doc_vectors):
     """

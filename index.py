@@ -1,5 +1,5 @@
 import math
-from .utils import tokenize
+from utils import tokenize
 
 class Index:
     def __init__(self):

@@ -1,6 +1,6 @@
 import os
-from search.index import Index
-from search.retrieval import search
+from index import Index
+from retrieval import search
 
 # Always resolve path to "data" folder relative to this file
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
